@@ -199,3 +199,29 @@ Post-MVP:
 
 ### Next action
 - Phase 4: local project persistence.
+
+---
+
+## MVP completion status (2026-12-08)
+
+### Completed
+- Added local project creation, switching, deletion, title editing, and localStorage autosave.
+- Added editable 9:16 output dimensions, 30/60 FPS, playback speed, status bar, preview frame, and optional sound settings.
+- Added a real browser WebM export path using canvas capture and MediaRecorder.
+- Export rendering consumes the same buildTimeline/stateAt timeline engine as the live preview.
+- Tightened TypeScript configuration to type-check all application source files.
+- Added React DOM type packages and a CSS module declaration.
+
+### Export format and limits
+- `exportWebM()` emits a genuine VP9/VP8 `.webm` Blob and download.
+- Default: 1080 × 1920 at 30 FPS.
+- Export is unavailable or reports an error in browsers without canvas capture/MediaRecorder support.
+- MP4 is not claimed or offered because browser codec support varies.
+- Optional sound adds short generated message tones to the exported WebM audio track.
+
+### Verification
+- `npm run check` passes: strict source type-check, 37 domain tests, and production build.
+
+### Remaining post-MVP
+- IndexedDB media assets and image/video/voice message rendering.
+- Replies, deleted/system messages, custom wallpapers, templates, and project JSON import/export.

@@ -89,3 +89,29 @@ export function moveMessage(project: ChatProject, messageId: string, step: -1 | 
   messages.splice(to, 0, moved);
   return touch({ ...project, messages }, now);
 }
+
+export function createProject(now: string): ChatProject {
+  const id = createId("project");
+  return {
+    schemaVersion: 1,
+    id,
+    title: "Untitled fictional chat",
+    selfParticipantId: "self",
+    participants: [
+      { id: "self", name: "Me", statusText: "online" },
+      { id: "contact", name: "New contact", statusText: "online" },
+    ],
+    messages: [],
+    settings: {
+      width: 1080,
+      height: 1920,
+      fps: 30,
+      playbackRate: 1,
+      showDeviceFrame: false,
+      showStatusBar: true,
+      soundEnabled: false,
+    },
+    createdAt: now,
+    updatedAt: now,
+  };
+}

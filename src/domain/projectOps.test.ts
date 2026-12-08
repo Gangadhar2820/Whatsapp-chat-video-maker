@@ -1,12 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEMO_PROJECT } from "./demoProject.ts";
-import { addMessage, deleteMessage, moveMessage, nextSenderId, updateMessage, updateParticipant } from "./projectOps.ts";
+import { addMessage, createProject, deleteMessage, moveMessage, nextSenderId, updateMessage, updateParticipant } from "./projectOps.ts";
 import { validateProject } from "./validation.ts";
 import type { ChatProject } from "./models.ts";
 
 const NOW = "2026-12-08T10:00:00.000Z";
 const ids = (p: ChatProject) => p.messages.map((m) => m.id);
+
+test("createProject creates a valid empty 9:16 project", () => {
+  const project = createProject(NOW);
+  assert.equal(project.schemaVersion, 1);
+  assert.equal(project.participants.length, 2);
+  assert.equal(project.messages.length, 0);
+  assert.equal(project.settings.width, 1080);
+  assert.equal(project.settings.height, 1920);
+  assert.equal(project.createdAt, NOW);
+});
 
 test("addMessage appends with the given sender and default timing", () => {
   const next = addMessage(DEMO_PROJECT, "sam", NOW);

@@ -43,6 +43,12 @@ button { font: inherit; }
 }
 .app-subtitle { color: var(--ui-muted); }
 .disclaimer { margin-left: auto; color: var(--ui-muted); font-size: 12px; }
+.project-select, .project-title {
+  border: 1px solid var(--ui-border); border-radius: 7px;
+  background: var(--ui-bg); color: var(--ui-text); padding: 6px 8px;
+}
+.project-select { max-width: 220px; }
+.project-title { max-width: 260px; }
 
 .workspace {
   display: grid;
@@ -122,6 +128,10 @@ button { font: inherit; }
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--ui-border), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.phone-frame.device-frame {
+  border: 8px solid #080b0d;
+  box-shadow: 0 0 0 2px #303941, 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .chat-scene {
@@ -244,6 +254,8 @@ button { font: inherit; }
 
 .btn-primary:not(:disabled) { background: var(--ui-accent); border-color: var(--ui-accent); color: #04140a; font-weight: 600; cursor: pointer; }
 .btn:disabled { opacity: 0.5; }
+.check-row { display: flex; align-items: center; gap: 8px; color: var(--ui-muted); }
+.export-btn { width: 100%; margin-top: 12px; }
 
 /* Typing indicator */
 .typing { display: flex; gap: 4px; align-items: center; padding: 10px 12px; }
