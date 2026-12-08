@@ -17,4 +17,4 @@ The `Deploy to GitHub Pages` workflow builds the app and deploys `dist/` wheneve
 
 The site URL is <https://gangadhar2820.github.io/Whatsapp-chat-video-maker/>.
 
-Pages must use **GitHub Actions** as its build and deployment source (Repository **Settings → Pages → Build and deployment → Source**). The workflow uses `npm ci`; commit the generated `package-lock.json` whenever dependencies change.
+Pages must use **GitHub Actions** as its build and deployment source (Repository **Settings → Pages → Build and deployment → Source**). This repository was previously using the legacy source, so make this one-time setting change before the Actions build can serve the app. The workflow uses `npm ci`; commit the generated `package-lock.json` whenever dependencies change.

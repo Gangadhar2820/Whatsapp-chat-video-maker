@@ -80,7 +80,7 @@ Post-MVP:
 
 ## Session handoff template
 
-Claude should update this section after implementation work:
+Update this section after implementation work:
 
 ### Latest completed phase
 - Not started.
@@ -98,7 +98,7 @@ Claude should update this section after implementation work:
 - None identified.
 
 ### Next action
-- Inspect the repository and propose Phase 0 implementation plan. Then implement only Phase 1 after the plan is agreed or the user has authorized autonomous execution.
+- Continue with Phase 2: participant editor, message CRUD, sender selection, reorder, delay, and timestamp fields.
 
 ## GitHub Pages setup (2026-12-08)
 
@@ -110,7 +110,9 @@ Claude should update this section after implementation work:
 
 ### Deployment state
 - The public Pages URL is `https://gangadhar2820.github.io/Whatsapp-chat-video-maker/`.
-- GitHub currently reports the Pages source as `legacy`. Switch it to GitHub Actions only after the workflow is present on the default branch; these local changes have not yet been pushed.
+- The workflow is on `main`; its first build and deploy job completed successfully.
+- GitHub still reports the Pages source as `legacy`, and the URL still serves root-level assets rather than the `dist/` app. Changing the source through the GitHub API returned HTTP 403 for this session's token.
+- One manual repository-admin action remains: select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. Then rerun the `Deploy to GitHub Pages` workflow or push another commit to publish the app.
 
 ---
 
