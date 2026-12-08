@@ -17,4 +17,4 @@ The `Deploy to GitHub Pages` workflow builds the app and deploys `dist/` wheneve
 
 The site URL is <https://gangadhar2820.github.io/Whatsapp-chat-video-maker/>.
 
-Set the repository's Pages source to **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. The workflow deployment is currently publishing the app, but GitHub still reports the old legacy source; switching it prevents the legacy branch builder from competing with future Actions deployments. The workflow uses `npm ci`; commit the generated `package-lock.json` whenever dependencies change.
+Set the repository's Pages source to **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. This session could not change that setting because GitHub denied the API request. Until an admin switches it, the workflow runs a follow-up deployment after GitHub's legacy Pages build so the app remains live. The workflow uses `npm ci`; commit the generated `package-lock.json` whenever dependencies change.
