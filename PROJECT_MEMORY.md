@@ -110,10 +110,10 @@ Update this section after implementation work:
 
 ### Deployment state
 - The public Pages URL is `https://gangadhar2820.github.io/Whatsapp-chat-video-maker/`.
-- The workflow is on `main`; its build and deploy jobs completed successfully. The live page HTML matches `dist/index.html`, and its JS/CSS assets return HTTP 200.
+- The workflow is on `main`; its build and deploy jobs complete successfully.
 - GitHub's Pages API still reports the configured source as `legacy`. Switching it through the API returned HTTP 403 for this session's token.
-- Added a `workflow_run` follow-up so the Actions deployment runs after GitHub's legacy Pages build and prevents it from replacing the app.
-- A repository admin should still select **GitHub Actions** in **Settings → Pages → Build and deployment → Source** for the canonical Pages configuration; until then the follow-up deployment protects the live site.
+- The generated legacy Pages workflow runs after some Actions deployments and can overwrite the app, leaving its assets missing.
+- A repository admin must select **GitHub Actions** in **Settings → Pages → Build and deployment → Source**. The session token cannot change this setting (HTTP 403); rerun `Deploy to GitHub Pages` after the source is changed.
 
 ---
 
