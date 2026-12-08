@@ -73,32 +73,35 @@ Post-MVP:
 
 ## Current project status
 
-- Status: Phase 1 implementation exists; later MVP phases are not complete.
+- Status: Phases 1–3 are implemented; persistence and video export remain unfinished.
 - Repository: `Gangadhar2820/Whatsapp-chat-video-maker`, using npm and a custom esbuild build script.
-- Rendering approach: Remotion is preferred for evaluation, not yet selected or integrated.
-- Known blockers: video export, editor interactions, and persistence remain unfinished.
+- Rendering approach: Remotion is selected for the Phase 5 export path but is not yet integrated.
+- Known blockers: project persistence, real video export, and full component type-checking remain unfinished.
 
-## Session handoff template
-
-Update this section after implementation work:
+## Current handoff
 
 ### Latest completed phase
-- Not started.
+- Phase 3: deterministic timeline, playback controls, message reveal, typing indicator, receipt progression, and seekable preview.
 
 ### Key decisions
-- No implementation decisions yet.
+- Keep project edits in pure immutable domain operations; the editor updates React state.
+- `buildTimeline(project)` precomputes message and receipt timing; `stateAt(timeline, elapsedMs)` derives every preview frame without chained timers.
+- The chat scene consumes a derived frame and bottom-anchors messages so preview scrolling remains deterministic.
+- Empty and non-text messages are skipped by the timeline.
 
 ### Files/components created or changed
-- None yet.
+- Phase 2: `src/domain/projectOps.ts`, `src/domain/validation.ts`, their tests, and participant/message editor components.
+- Phase 3: `src/domain/timeline.ts`, `src/domain/playbackClock.ts`, their tests, `src/hooks/usePlayback.ts`, and updated preview/playback components.
 
 ### Tests and verification
-- Not run.
+- `npm run check`: pass; TypeScript check, 37 tests, and production build.
 
 ### Known issues
-- None identified.
+- React component files are bundled but not covered by the current domain-only TypeScript configuration.
+- Changes are not persisted yet; video export is not implemented.
 
 ### Next action
-- Continue with Phase 2: participant editor, message CRUD, sender selection, reorder, delay, and timestamp fields.
+- Phase 4: local project persistence, then continue to Phase 5 video export.
 
 ## GitHub Pages setup (2026-12-08)
 
@@ -146,3 +149,53 @@ Update this section after implementation work:
 
 ### Next action
 - Phase 2: participant editor, message CRUD, sender selection, reorder, delay and timestamp fields.
+
+---
+
+## Phase 2 status (completed)
+
+### Latest completed phase
+- Participant editing, message add/edit/delete, sender selection, reordering, timing fields, receipt state, and live validation.
+
+### Key decisions
+- Editing logic is implemented as pure functions in `src/domain/projectOps.ts`.
+- Exactly two participants are supported in the MVP; avatar images remain post-MVP.
+- Validation is displayed inline and in the header; export should be blocked while issues exist.
+
+### Files/components created
+- `src/domain/projectOps.ts`, `src/domain/validation.ts`, their focused tests, `src/components/editor/ParticipantEditor.tsx`, and `src/components/editor/MessageEditor.tsx`.
+
+### Tests and verification
+- Covered by the current `npm run check` run above.
+
+### Known issues
+- Edits are not persisted yet.
+
+### Next action
+- Phase 3: deterministic timeline and playback.
+
+---
+
+## Phase 3 status (completed)
+
+### Latest completed phase
+- Deterministic timeline, typing indicator, receipt progression, playback controls, scrubber, and timecode.
+
+### Key decisions
+- `buildTimeline(project)` calculates event times from project data; `stateAt(timeline, elapsedMs)` is a pure function, so seeking is deterministic.
+- Typing is shown for incoming messages. Empty or non-text messages are skipped.
+- Playback uses a requestAnimationFrame-driven clock; timeline state remains derived from elapsed time.
+- Previous and next navigate between message starts; playback holds briefly after the final event.
+
+### Files/components created or changed
+- `src/domain/timeline.ts`, `src/domain/playbackClock.ts`, `src/hooks/usePlayback.ts`, their tests, `src/App.tsx`, `src/styles.css`, and the playback/chat-scene components.
+
+### Tests and verification
+- `npm run check`: type-check passes, all 37 tests pass, and the production build succeeds.
+
+### Known issues
+- UI components are not currently type-checked by `tsconfig.json`.
+- No project persistence or video renderer yet.
+
+### Next action
+- Phase 4: local project persistence.
