@@ -73,11 +73,10 @@ Post-MVP:
 
 ## Current project status
 
-- Status: planning / no repository implementation confirmed.
-- Repository path: not yet provided.
-- Package manager: not yet confirmed.
+- Status: Phase 1 implementation exists; later MVP phases are not complete.
+- Repository: `Gangadhar2820/Whatsapp-chat-video-maker`, using npm and a custom esbuild build script.
 - Rendering approach: Remotion is preferred for evaluation, not yet selected or integrated.
-- Known blockers: none identified yet.
+- Known blockers: video export, editor interactions, and persistence remain unfinished.
 
 ## Session handoff template
 
@@ -100,6 +99,18 @@ Claude should update this section after implementation work:
 
 ### Next action
 - Inspect the repository and propose Phase 0 implementation plan. Then implement only Phase 1 after the plan is agreed or the user has authorized autonomous execution.
+
+## GitHub Pages setup (2026-12-08)
+
+### Completed
+- Added `.github/workflows/deploy-pages.yml` to run project checks and deploy the `dist/` artifact on pushes to `main` or manual dispatch.
+- Added `package-lock.json` for repeatable CI installs and `.gitignore` entries for generated files.
+- Added the missing `@types/node` dev dependency required by the existing TypeScript check.
+- Updated the README with local build and Pages deployment instructions.
+
+### Deployment state
+- The public Pages URL is `https://gangadhar2820.github.io/Whatsapp-chat-video-maker/`.
+- GitHub currently reports the Pages source as `legacy`. Switch it to GitHub Actions only after the workflow is present on the default branch; these local changes have not yet been pushed.
 
 ---
 

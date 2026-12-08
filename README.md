@@ -1,22 +1,20 @@
-# WhatsApp Chat Studio — Claude Project Kit
+# WhatsApp Chat Studio
 
-This kit is intended to be copied into a new repository and used with Claude Code (or another agentic coding tool).
+A browser-based editor for creating fictional chat conversations and turning them into vertical videos. This is an original WhatsApp-inspired simulation, not an official WhatsApp product.
 
-## Included files
+## Local development
 
-- `CLAUDE.md` — persistent instructions for Claude Code.
-- `PROJECT_SPEC.md` — product requirements, UX, architecture, and acceptance criteria.
-- `PROJECT_MEMORY.md` — concise project facts and decisions to preserve across sessions.
-- `FINAL_PROMPT.md` — the initial prompt to paste into Claude.
+```sh
+npm ci
+npm run build
+```
 
-## Recommended use
+The static site is generated in `dist/`. Serve that directory with any static file server to preview the built app.
 
-1. Create an empty project folder/repository.
-2. Copy these four files into its root.
-3. Open that folder in Claude Code.
-4. Paste the contents of `FINAL_PROMPT.md` into Claude.
-5. Ask Claude to work phase by phase. Review each phase before moving on.
+## GitHub Pages deployment
 
-## Important product/legal note
+The `Deploy to GitHub Pages` workflow builds the app and deploys `dist/` whenever a commit is pushed to `main`. It can also be started manually from the repository's **Actions** tab.
 
-Build an original chat simulator inspired by common WhatsApp interaction patterns. Do not use WhatsApp's private source code, proprietary assets, or imply that the generated conversations are genuine WhatsApp records. Include a small optional "fictional simulation" disclosure in exported videos or project settings.
+The site URL is <https://gangadhar2820.github.io/Whatsapp-chat-video-maker/>.
+
+Pages must use **GitHub Actions** as its build and deployment source (Repository **Settings → Pages → Build and deployment → Source**). The workflow uses `npm ci`; commit the generated `package-lock.json` whenever dependencies change.
